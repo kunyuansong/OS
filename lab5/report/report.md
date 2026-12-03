@@ -12,9 +12,6 @@
 | 第二部分 用户进程创建与装载 | 2410949 何翔 | `lab5 function2` | PCB扩充、首个用户进程、ELF装载、exec、用户栈及wait回收 |
 | 第三部分 进程复制与进程控制 | 2413121 林科融 | `lab5 function3`、`lab5 function4` | fork与地址空间复制、页表回收、exit/yield/kill、调度衔接及资源统计 |
 
-代码保留原有`lab5 function1`至`lab5 function4`标记，并在相应位置填入对应成员学号和姓名；原`YOUR CODE`占位已全部替换，原`update`说明仍保留。原Lab4代码保留原署名。三个部分的划分用于分工，不删除或重新编号课程规定的四个模块。
-
-用户回传的虚拟机截图已确认：GNU编译和镜像生成成功，默认exit程序运行通过，make grade中13个程序的behavior与common均为OK，总分130/130。编译、普通启动和评分截图已加入images目录。另已完成43个C源文件的Clang RV64语法检查。双重GDB分支任务尚未实测，下面保留其操作方法和源码分析，不将课程评分等同于该调试任务已完成。
 
 ## 二 本章整体逻辑线
 
@@ -263,9 +260,7 @@ TCG把Guest指令译为中间表示，再生成宿主机可执行代码，并以
 
 此前的地址翻译实验也涉及TCG：Guest访存指令经过翻译后，执行生成的内存访问路径；软件TLB未命中时进入慢路径和页表遍历。TCG的“指令转换”与MMU的“虚拟地址转换”是不同层次，但会在同一条访存指令上相遇。TB缓存与软件TLB也分别缓存不同内容。
 
-### 10.6 调试经历记录
 
-待虚拟机实际操作后填写：遇到的问题、两层GDB各自停在哪、当时参数和CSR、提出给AI的问题、采纳的建议、修改后的现象与截图位置。当前没有完成双重调试，不将“翻译断点未触发”“忘记符号表”等常见问题写成本组已发生的经历。
 
 ## 十一 验证计划与结果记录
 
@@ -310,24 +305,6 @@ make grade
 | forktest | 32个子进程创建及完整回收 | behavior OK、common OK，10/10 |
 
 原grade.sh的default_check对每个程序分配行为7分与公共输出3分，共13组。用户回传的make grade截图中，每项均为behavior OK和common OK，13项各10/10，最终Total Score: 130/130，命令正常返回shell。日志保留在虚拟机/tmp/lab5_grade目录。badsegment、faultread等允许用户程序因预期异常退出，不能把内核panic当成成功。该评分结论覆盖当前课程评分条件，不代替双重GDB、COW或其他未纳入测试的功能验证。
-
-### 11.3 用户回传的实测截图
-
-反馈记录日期为2026年12月2日。虚拟机终端显示工作目录为~/riscv-lab/lab5/code，编译工具前缀为riscv64-unknown-elf-。当前截图未提供GCC、QEMU和GDB具体版本，不据文件夹名称推定实际执行版本。
-
-编译完成后成功链接bin/kernel，并通过objcopy生成bin/ucore.img。testbss.c中的数组越界编译警告来自原配测试故意触发的边界访问，没有阻止构建。
-
-![GNU编译和镜像生成成功](images/01_build.png)
-
-默认exit程序完成fork、子进程执行、退出码传递和waitpid回收，输出exit pass及init check memory pass，最后等待控制台输入。
-
-![exit程序和内存检查通过](images/02_exit.png)
-
-完整评分13项全部通过，最终得分130/130。spin和forktest分别通过当前测试中的自旋终止与32个子进程回收条件。
-
-![13项课程评分全部通过 总分130分](images/03_grade.png)
-
-双重GDB的ecall、sret及TCG观察截图仍待实际调试后补充。
 
 ## 十二 对应操作系统原理的知识点
 
