@@ -1,0 +1,28 @@
+User-supplied /tmp/lab6_grade/.priority.log excerpt
+Feedback date: 2026-12-03
+OpenSBI v0.9; single hart; 128 MiB
+sched class: stride_scheduler
+[Test RR Scheduler] PASS
+[Test Stride Scheduler] PASS
+kernel_execve: pid = 2, name = "priority".
+set priority to 6
+main: fork ok,now need to wait pids.
+set priority to 5
+set priority to 4
+set priority to 3
+set priority to 2
+set priority to 1
+child pid 3, acc 392000, time 2010
+main: pid 3, acc 392000, time 2010
+child pid 7, acc 1208000, time 2010
+child pid 6, acc 1008000, time 2010
+child pid 5, acc 804000, time 2010
+child pid 4, acc 608000, time 2020
+main: pid 4, acc 608000, time 2020
+main: pid 5, acc 804000, time 2020
+main: pid 6, acc 1008000, time 2020
+main: pid 7, acc 1208000, time 2020
+main: wait pids over
+sched result: 1 2 2 3 3
+all user-mode processes have quit.
+init check memory pass.
